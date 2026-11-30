@@ -1,0 +1,48 @@
+/* Mentawolf — MODE GRAND ÉCRAN (classe) + console du Maître du jeu. Chargé après 24. */
+.wfc-opts{display:grid;gap:10px;margin-top:6px}
+.wfc-opts .mh-sp small{display:block;font-weight:500;opacity:.85;margin-top:3px;font-size:12px}
+
+/* Lobby de l'écran projeté */
+.wfs-lobby{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:20px;align-items:start}
+.wfs-join{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wfs-qr{width:100%;max-width:340px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 8px 30px #0006}
+.wfs-qr svg{display:block;width:100%;height:auto}
+.wfs-code{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:.18em;line-height:1}
+.wfs-url{word-break:break-all;opacity:.75}
+.wfs-n{display:inline-block;min-width:28px;padding:0 9px;border-radius:99px;background:#ffffff1f;font-size:.8em;text-align:center}
+.wfs-pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.wfs-p{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:#ffffff0f;border:1px solid var(--line);position:relative;min-width:0}
+.wfs-p>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.wfs-p.mj{border-color:#facc15;background:#facc151f}
+.wfs-p button.sec{padding:5px 9px;font-size:12px}
+.wfs-p .kick-x{position:static}
+.wfs-day{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wfs-note p{margin:6px 0}
+@media(max-width:860px){.wfs-lobby{grid-template-columns:1fr}}
+
+/* Écran projeté en partie : tout en grand */
+.wfs{font-size:1.15em}
+.wfs .wf-head h2{font-size:clamp(28px,4.5vw,56px)}
+.wfs .wf-tm,.wfs #wf-tm{font-size:clamp(26px,3.5vw,44px);font-weight:900}
+.wfs .wf-ann{padding:22px 26px}
+.wfs .wf-ann b{font-size:clamp(22px,3vw,40px)}
+.wfs .wf-ai{font-size:clamp(40px,6vw,76px)}
+.wfs .wf-pls{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.wfs .wf-pl{font-size:clamp(16px,1.6vw,24px);padding:12px 14px;border-radius:16px}
+.wfs .wf-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.wfs .wf-pk{font-size:clamp(15px,1.5vw,22px);cursor:default}
+.wfs .wf-big,.wfs .wf-rbig{font-size:clamp(70px,10vw,140px)}
+.wfs .wf-dc{width:clamp(180px,18vw,260px)}
+.wfs .wf-wait h2,.wfs .wf-dawn h2,.wfs .wf-reveal h2{font-size:clamp(26px,3.5vw,48px)}
+.wfs .wf-sub,.wfs .sub{font-size:clamp(15px,1.6vw,22px)}
+
+/* Console du Maître du jeu (téléphone) */
+.wfm-l{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.wfm-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 10px;border-radius:12px;background:#ffffff0f;border:1px solid var(--line);font-size:14px}
+.wfm-r.w{border-color:rgba(251,113,133,.55)}
+.wfm-r.dead{opacity:.5}
+.wfm-r b{flex:1;min-width:80px}
+.wfm-r em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:#ffffff1f}
+.wfm-n{display:flex;flex-direction:column;gap:3px;padding:10px 12px;margin:8px 0;border-radius:14px;background:#00000040;border:1px solid var(--line)}
+.wfm-n small{opacity:.9}
+.wfm-next{width:100%;font-size:17px;padding:14px;font-weight:800}

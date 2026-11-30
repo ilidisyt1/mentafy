@@ -1,0 +1,193 @@
+/* Mentafy — Mentalogo (jeu solo de dessin de logos noté par une IA)
+   Chargé après 13-refonte.css. Si une règle te déplaît, supprime-la ici : rien d'autre n'en dépend.
+   Direction : « table de graphiste » — feuille de papier avec repères de coupe, calque, modèle encadré. */
+
+/* Couleurs de la carte / bannière du jeu */
+.g-mentalogo{--g1:#f59e0b;--g2:#e11d48;--r:245,158,11}
+
+/* ───── Conteneur ───── */
+.ml{--paper:#fffdf8;--ink2:#1b1633;max-width:900px;margin:0 auto;padding:6px 0 30px;display:flex;flex-direction:column;gap:12px}
+.ml .center{text-align:center}
+.ml .card{border-radius:24px}
+.ml h2{margin:4px 0}
+.ml-h{font-size:clamp(34px,9vw,52px);letter-spacing:-.03em;margin:2px 0 4px;
+  background:linear-gradient(135deg,#fde68a,#fb923c 45%,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ml-ic{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 6px;font-size:52px;border-radius:28px;
+  background:linear-gradient(145deg,var(--g1,#f59e0b),var(--g2,#e11d48));
+  box-shadow:0 14px 30px rgba(245,158,11,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.ml-lead{color:#c7d2fe;max-width:46ch;margin:6px auto 16px;line-height:1.5}
+.ml-sm{color:var(--mute)}
+.ml-priv{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+.ml-warn{margin:12px auto;padding:10px 14px;border-radius:14px;max-width:46ch;font-size:13px;
+  background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45)}
+.ml-warn code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px}
+
+/* Gros bouton + bouton secondaire dans les cartes */
+.ml-ok{display:block;width:100%;margin:12px 0 8px;padding:14px 18px;font-size:17px;font-weight:800;border-radius:16px;
+  background:linear-gradient(135deg,var(--g1,#f59e0b),var(--g2,#e11d48))!important;color:#fff;
+  box-shadow:0 10px 24px rgba(245,158,11,.38)!important;transition:transform .15s,filter .15s}
+.ml-ok:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.ml .sec{margin-top:4px}
+.ml button:focus-visible,.ml-c:focus-within{outline:3px solid #fde68a;outline-offset:2px}
+
+/* ───── Accueil ───── */
+.ml-intro{padding:0 18px 20px;overflow:hidden}
+.ml-marq{overflow:hidden;padding:16px 0;margin:0 -18px 10px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ml-track{display:flex;gap:12px;width:max-content;animation:mlMarq 38s linear infinite}
+.ml-tile{flex:none;width:92px;height:69px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.ml-tile:nth-child(even){transform:rotate(2deg)}
+.ml-tile .ml-svg{width:100%;height:100%}
+
+/* Choix du mode */
+.ml-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ml-mode{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:18px;text-align:center;cursor:pointer;
+  background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--ink);box-shadow:none;transition:transform .15s,border-color .2s,background .2s}
+.ml-mode:hover{transform:translateY(-2px)}
+.ml-mode .ml-mi{font-size:28px;line-height:1}
+.ml-mode b{font-size:16px}
+.ml-mode small{color:var(--mute);font-size:12px;line-height:1.35}
+.ml-mode.on{border-color:#fbbf24;background:linear-gradient(160deg,rgba(245,158,11,.2),rgba(225,29,72,.16));box-shadow:0 8px 22px rgba(245,158,11,.25)}
+.ml-mode.on small{color:#e5e7eb}
+
+/* Règles (accueil) */
+.ml-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ml-rules div{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.ml-rules b{display:block;font-size:15px}
+.ml-rules small{color:var(--mute);font-size:12px}
+
+/* ───── Barre du haut, étapes, chrono ───── */
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ml-quit{padding:8px 14px;font-size:14px}
+.ml-steps{display:flex;gap:6px;justify-content:center;align-items:center;margin:0 auto 8px}
+.ml-top .ml-steps{margin:0}
+.ml-steps i{width:26px;height:8px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s,width .3s}
+.ml-steps i.done{background:#fbbf24}
+.ml-steps i.cur{width:40px;background:linear-gradient(90deg,var(--g1,#f59e0b),var(--g2,#e11d48))}
+.ml-timer{min-width:72px;text-align:center;padding:7px 14px;border-radius:99px;font-weight:800;font-size:18px;
+  font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.ml-timer.low{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fecaca;animation:mlPulse .7s ease-in-out infinite}
+.ml-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ml-bar i{display:block;height:100%;width:100%;border-radius:99px;transition:width .25s linear;
+  background:linear-gradient(90deg,var(--g1,#f59e0b),var(--g2,#e11d48))}
+
+/* ───── Observation (mode Mémoire) ───── */
+.ml-look{padding:20px 18px}
+.ml-stage{width:min(100%,420px);aspect-ratio:4/3;margin:8px auto 16px;border-radius:20px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.08);animation:mlPop .45s cubic-bezier(.2,1.3,.4,1)}
+.ml-stage .ml-svg{width:100%;height:100%}
+
+/* ───── Zone de dessin ───── */
+.ml-card{padding:16px}
+.ml-head{text-align:center}
+.ml-name{font-size:clamp(28px,7vw,40px);margin:0 0 10px;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fde68a,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ml-work{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:start}
+.ml-board{min-width:0}
+
+/* Modèle de référence : planche encadrée */
+.ml-ref{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ml-refbox{position:relative;aspect-ratio:4/3;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;
+  border:2px solid rgba(255,255,255,.3);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.ml-refbox .ml-svg{width:100%;height:100%}
+.ml-refbox.hid{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,rgba(255,255,255,.1) 10px 20px);border-style:dashed}
+.ml-refbox.hid span{color:var(--mute);font-weight:700;font-size:13px;line-height:1.4;text-align:center}
+.ml-txtref{padding:10px;color:#1b1633}
+.ml-txtref p{margin:0;font-size:12.5px;line-height:1.4}
+
+/* Papier + repères de coupe */
+.ml-paper{position:relative;padding:12px}
+.ml-paper::before,.ml-paper::after{content:"";position:absolute;width:16px;height:16px;border:0 solid rgba(255,255,255,.55);pointer-events:none}
+.ml-paper::before{left:0;top:0;border-width:2px 0 0 2px}
+.ml-paper::after{right:0;bottom:0;border-width:0 2px 2px 0}
+.ml-cvw{position:relative;border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.ml-cvw canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.ml-ghost{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.ml-ghost .ml-svg{width:100%;height:100%}
+.ml-cvw.gh .ml-ghost{opacity:.22}
+
+/* Outils */
+.ml-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px}
+.ml-t{padding:9px 13px;border-radius:12px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);box-shadow:none;transition:transform .15s,background .2s}
+.ml-t:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.ml-t:disabled{opacity:.5;cursor:not-allowed}
+.ml-t.on{background:linear-gradient(135deg,var(--g1,#f59e0b),var(--g2,#e11d48));color:#fff;border-color:transparent}
+.ml-sz{width:42px;padding:9px 0}
+.ml-sz i{display:block;border-radius:50%;background:currentColor}
+.ml-sep{width:1px;height:26px;background:var(--line)}
+
+/* Palette */
+.ml-pal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 6px}
+.ml-c{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:none;cursor:pointer;
+  display:grid;place-items:center;font-size:16px;position:relative;transition:transform .15s}
+.ml-c:hover{transform:scale(1.12)}
+.ml-c.on{border-color:#fff;box-shadow:0 0 0 3px rgba(165,180,252,.85);transform:scale(1.1)}
+.ml-cu{background:conic-gradient(#f43f5e,#facc15,#22c55e,#0ea5e9,#8b5cf6,#f43f5e);overflow:hidden}
+.ml-cu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+
+/* ───── Attente IA ───── */
+.ml-wait{padding:24px 18px}
+.ml-prev{display:block;width:min(100%,380px);margin:0 auto 14px;border-radius:10px;background:#fff;border:2px solid rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.ml-spin{width:44px;height:44px;margin:6px auto 12px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--g1,#f59e0b);animation:mlSpin .9s linear infinite}
+
+/* ───── Résultat d'une manche ───── */
+.ml-res,.ml-end{padding:22px 18px}
+.ml-gauge{position:relative;width:min(200px,60vw);aspect-ratio:1;margin:12px auto 4px}
+.ml-gauge svg{width:100%;height:100%;display:block;overflow:visible}
+.ml-gauge circle{fill:none;stroke-width:10}
+.ml-gauge .bg{stroke:rgba(255,255,255,.1)}
+.ml-gauge .fg{stroke:currentColor;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px currentColor)}
+.ml-gauge .ml-note{position:absolute;inset:0;margin:0}
+.ml-note{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:10px 0 6px;line-height:1}
+.ml-gauge .ml-note{align-items:center}
+.ml-note b{font-size:clamp(54px,15vw,76px);font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 6px 24px currentColor}
+.ml-note span{font-size:clamp(20px,5vw,26px);font-weight:800;color:var(--mute)}
+.ml-big b{font-size:clamp(64px,18vw,96px)}
+.ml-verdict{font-weight:900;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.ml-com{font-size:16px;line-height:1.5;max-width:46ch;margin:6px auto 16px}
+.ml-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;max-width:620px;margin:0 auto 10px}
+.ml-cmp figure{margin:0}
+.ml-fig{aspect-ratio:4/3;border-radius:14px;background:#fff;overflow:hidden;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.ml-fig img,.ml-fig .ml-svg{display:block;width:100%;height:100%;object-fit:contain}
+.ml-cmp figure:first-child .ml-fig{transform:rotate(-1.2deg)}
+.ml-cmp figure:last-child .ml-fig{transform:rotate(1.2deg)}
+.ml-cmp figcaption{margin-top:8px;color:var(--mute);font-size:13px;font-weight:700;text-align:center}
+.ml-real{margin:6px auto 0;max-width:56ch;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#c7d2fe;font-size:14px;line-height:1.5;text-align:left}
+
+/* ───── Résultat final ───── */
+.ml-list{display:flex;flex-direction:column;gap:8px;margin:16px 0 8px;text-align:left}
+.ml-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.ml-row img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#fff;flex:none}
+.ml-th{width:64px;height:48px;border-radius:6px;background:#fff;flex:none;display:grid;place-items:center;overflow:hidden;color:#999;font-style:normal}
+.ml-th .ml-svg{width:100%;height:100%}
+.ml-rn{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml-row b{font-size:17px;font-variant-numeric:tabular-nums}
+
+/* ───── Animations ───── */
+@keyframes mlSpin{to{transform:rotate(360deg)}}
+@keyframes mlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes mlMarq{to{transform:translateX(calc(-50% - 6px))}}
+@keyframes mlPop{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ml-timer.low,.ml-spin,.ml-track,.ml-stage{animation:none!important}.ml-gauge .fg{transition:none}}
+
+/* ───── Mobile ───── */
+@media(max-width:700px){
+  .ml-work{grid-template-columns:1fr;gap:10px}
+  .ml-ref{display:grid;grid-template-columns:130px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
+  .ml-ref>small{grid-column:1/-1}
+  .ml-ref .ml-t{align-self:center}
+}
+@media(max-width:560px){
+  .ml-card{padding:12px}
+  .ml-paper{padding:8px}
+  .ml-t{padding:8px 10px;font-size:13px}
+  .ml-cmp{gap:10px}
+  .ml-rules{gap:6px}
+  .ml-rules b{font-size:13px}
+  .ml-modes{gap:8px}
+  .ml-mode{padding:12px 8px}
+  .ml-steps i{width:18px}.ml-steps i.cur{width:28px}
+  .ml-top .ml-quit{padding:8px 10px}
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23facc15' stroke='%238b5cf6' stroke-width='5' stroke-linejoin='round' d='M12 25l20 17 18-27 18 27 20-17-8 55H20z'/%3E%3Cpath fill='%238b5cf6' d='M20 67h60v13H20z'/%3E%3C/svg%3E">
+<title>Mentafy</title>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mentafy-e9fd4-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://accounts.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">
+
+<link rel="stylesheet" href="css/01-base-boutons-lobby.css">
+<link rel="stylesheet" href="css/02-chat-echecs-reglages.css">
+<link rel="stylesheet" href="css/03-speed-bomb.css">
+<link rel="stylesheet" href="css/04-spelling-lobby-mentaskri.css">
+<link rel="stylesheet" href="css/05-mentapop-snake-barricade.css">
+<link rel="stylesheet" href="css/06-vote-admin-login.css">
+<link rel="stylesheet" href="css/07-mentawolf.css">
+<link rel="stylesheet" href="css/08-lobby-sections-divers.css">
+<link rel="stylesheet" href="css/09-mentaskri-stu-theme-hw.css">
+<link rel="stylesheet" href="css/10-modales-admin-spelling-ftw.css">
+<link rel="stylesheet" href="css/11-prefs-profil-skins.css">
+<link rel="stylesheet" href="css/12-mentaguess.css">
+<link rel="stylesheet" href="css/13-refonte.css">
+<link rel="stylesheet" href="css/14-mentalogo.css">
+<link rel="stylesheet" href="css/15-amis.css">
+<link rel="stylesheet" href="css/16-plateaux.css">
+<link rel="stylesheet" href="css/17-salle-attente.css">
+<link rel="stylesheet" href="css/18-mentalife.css">
+<link rel="stylesheet" href="css/19-undercover.css">
+<link rel="stylesheet" href="css/20-mentafruit.css">
+<link rel="stylesheet" href="css/21-accueil.css">
+<link rel="stylesheet" href="css/22-mentapendu.css">
+<link rel="stylesheet" href="css/23-mentabutton.css">
+<link rel="stylesheet" href="css/24-whatbeats.css">
+<link rel="stylesheet" href="css/25-mentawolf-ecran.css">
+<link rel="stylesheet" href="css/26-bomb-refonte.css">
+<link rel="stylesheet" href="css/27-noel.css">
+<link rel="stylesheet" href="css/28-jojo-intro.css">
+<link rel="stylesheet" href="css/29-mentaimdb.css">
+<link rel="stylesheet" href="css/30-mentaflag.css">
+<link rel="stylesheet" href="css/31-feueau.css">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div id="app"></div>
+<script src="js/01-config-firebase-etat.js"></script>
+<script src="js/02-echecs-regles-avatars-skins.js"></script>
+<script src="js/03-profil.js"></script>
+<script src="js/04-connexion-reglages-modes.js"></script>
+<script src="js/05-finish-the-word.js"></script>
+<script src="js/06-speed-typing.js"></script>
+<script src="js/08-spelling-race.js"></script>
+<script src="js/09-lobby-menu.js"></script>
+<script src="js/10-snake.js"></script>
+<script src="js/11-salles-room.js"></script>
+<script src="js/12-gartic-mentaphone.js"></script>
+<script src="js/13-echecs-bot.js"></script>
+<script src="js/14-barricade.js"></script>
+<script src="js/15-wordle-data.js"></script>
+<script src="js/16-wordle.js"></script>
+<script src="js/17-chat.js"></script>
+<script src="js/18-export-gif.js"></script>
+<script src="js/19-bomb-data.js"></script>
+<script src="js/20-bomb.js"></script>
+<script src="js/21-mentuno.js"></script>
+<script src="js/22-mentameme.js"></script>
+<script src="js/23-mentaskri.js"></script>
+<script src="js/24-mentapop-data.js"></script>
+<script src="js/25-mentapop.js"></script>
+<script src="js/26-mentawolf.js"></script>
+<script src="js/27-puissance4.js"></script>
+<script src="js/28-sons-prefs-effets.js"></script>
+<script src="js/29-admin-presence.js"></script>
+<script src="js/30-vote.js"></script>
+<script src="js/32-mentaguess.js"></script>
+<script src="js/33-mentalogo.js"></script>
+<script src="js/34-amis.js"></script>
+<script src="js/35-mentalife.js"></script>
+<script src="js/36-undercover.js"></script>
+<script src="js/37-mentafruit.js"></script>
+<script src="js/38-mentapendu.js"></script>
+<script src="js/39-mentabutton.js"></script>
+<script src="js/40-whatbeats.js"></script>
+<script src="js/41-qrcode.js"></script>
+<script src="js/42-noel.js"></script>
+<script src="js/43-mentaimdb-data.js"></script>
+<script src="js/44-mentaimdb.js"></script>
+<script src="js/45-mentaflag-data.js"></script>
+<script src="js/46-mentaflag.js"></script>
+<script src="js/47-feueau.js"></script>
+<script src="js/31-init-demarrage.js"></script>
+
+</body>
+</html>

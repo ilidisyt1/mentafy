@@ -1,0 +1,121 @@
+/* Mentafy — AMIS (bouton du menu, fenêtre, chat privé, invitations + notification)
+   Chargé après 14-mentalogo.css. Supprimer ce fichier ne casse rien d'autre. */
+
+/* ───── Bouton « Amis » dans la barre du haut ───── */
+.frd-btn{position:relative;display:inline-flex;align-items:center;gap:6px}
+.frd-btn b{font-weight:700}
+.frd-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;box-sizing:border-box;
+  background:#f43f5e;color:#fff;font:800 11px/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 4px 12px rgba(244,63,94,.55)}
+.frd-badge[hidden]{display:none}
+.frd-tab .frd-badge{position:static;display:inline-block;margin-left:6px;vertical-align:middle}
+@media(max-width:560px){.frd-btn b{display:none}}
+
+/* ───── Lignes communes (amis, demandes, résultats) ───── */
+.frd-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(165,180,252,.14);transition:background .2s,border-color .2s}
+.frd-row.on{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.frd-row:hover{background:rgba(255,255,255,.08)}
+.frd-av{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px}
+.frd-av .av,.frd-av>*:first-child{max-width:100%;max-height:100%}
+.frd-av0{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:800}
+.frd-dot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;
+  background:#64748b;border:2px solid #0f1738}
+.frd-dot.on{background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.8)}
+.frd-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.frd-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
+.frd-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute,#94a3b8);font-weight:600}
+.frd-act{flex:none;display:flex;align-items:center;gap:6px}
+.frd-ov .frd-join{width:auto;padding:9px 14px;border-radius:12px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.frd-ov .frd-join[disabled]{opacity:.45;cursor:not-allowed}
+.frd-ib{position:relative;width:auto!important;min-width:40px;height:40px;padding:0 10px!important;border-radius:12px;font-size:16px;line-height:1}
+.frd-un{position:absolute;top:5px;right:5px;width:10px;height:10px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 2px #0f1738}
+.frd-tag{color:#34d399;font-weight:800;font-size:13px;white-space:nowrap}
+
+/* ───── Fenêtre ───── */
+.frd-ov{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;
+  background:rgba(3,6,20,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:frdFade .18s ease-out}
+.frd-box{width:min(540px,100%);height:min(680px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden;
+  border-radius:26px;background:linear-gradient(170deg,#141c3f,#0a1029);border:1px solid rgba(165,180,252,.3);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:frdPop .25s cubic-bezier(.2,1.2,.4,1)}
+.frd-top{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 18px 8px}
+.frd-top h2{margin:2px 0 0;font-size:22px}
+.frd-x{width:auto!important;padding:8px 12px!important;border-radius:12px}
+#frd-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.frd-ov input{width:100%;box-sizing:border-box}
+
+.frd-tabs{flex:none;display:flex;gap:8px;padding:6px 18px 10px;overflow-x:auto;scrollbar-width:none}
+.frd-tabs::-webkit-scrollbar{display:none}
+.frd-tab{flex:1;white-space:nowrap;padding:10px 14px;border-radius:99px;font-size:14px;font-weight:700;
+  background:rgba(255,255,255,.07)!important;color:var(--ink,#e5e7fb)!important;border:1px solid var(--line,rgba(255,255,255,.12));box-shadow:none!important}
+.frd-tab.on{background:linear-gradient(135deg,var(--acc2,#818cf8),var(--acc,#22d3ee))!important;color:#06122b!important;border-color:transparent}
+.frd-body{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.frd-list{display:flex;flex-direction:column;gap:8px}
+.frd-empty{margin:auto;text-align:center;padding:24px 12px;color:var(--mute,#94a3b8);line-height:1.5}
+.frd-empty small{opacity:.9}
+
+/* Onglet « Ajouter » */
+.frd-me{padding:14px;border-radius:18px;background:rgba(139,92,246,.12);border:1px dashed rgba(165,180,252,.4);display:flex;flex-direction:column;gap:6px}
+.frd-me small{color:var(--mute,#94a3b8);font-weight:700}
+.frd-code{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.frd-code b{font-size:28px;letter-spacing:.2em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.frd-code button{width:auto!important;padding:9px 14px!important}
+.frd-search{display:flex;gap:8px}
+.frd-search button{width:auto!important;flex:none;padding:0 18px!important;border-radius:14px}
+
+/* ───── Chat privé ───── */
+.frd-chead{flex:none;display:flex;align-items:center;gap:10px;padding:8px 18px 12px;border-bottom:1px solid rgba(165,180,252,.14)}
+.frd-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:3px}
+.frd-m{display:flex;margin-top:8px}
+.frd-m.grp{margin-top:0}
+.frd-m.mine{justify-content:flex-end}
+.frd-bub{position:relative;max-width:78%;padding:9px 13px 7px;border-radius:18px 18px 18px 6px;word-break:break-word;white-space:pre-wrap;line-height:1.4;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08)}
+.frd-m.mine .frd-bub{border-radius:18px 18px 6px 18px;color:#06122b;border-color:transparent;
+  background:linear-gradient(135deg,var(--acc2,#818cf8),var(--acc,#22d3ee))}
+.frd-t{display:block;margin-top:2px;font-size:10.5px;opacity:.6;font-weight:700;text-align:right}
+.frd-del{position:absolute;top:-8px;left:-8px;width:24px!important;height:24px;padding:0!important;border-radius:50%;font-size:11px;line-height:1;
+  background:#1e2a55!important;border:1px solid rgba(255,255,255,.2);box-shadow:none!important;opacity:0;transition:opacity .15s}
+.frd-bub:hover .frd-del,.frd-del:focus-visible{opacity:1}
+@media(hover:none){.frd-del{opacity:.55}}
+.frd-compose{flex:none;display:flex;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(165,180,252,.14)}
+.frd-compose button{width:auto!important;flex:none;padding:0 18px!important;border-radius:14px;font-size:18px}
+
+/* ───── Mobile : fenêtre en « tiroir » ───── */
+@media(max-width:560px){
+  .frd-ov{padding:0;place-items:end stretch}
+  .frd-box{width:100%;height:92dvh;border-radius:26px 26px 0 0;animation:frdUp .25s ease-out}
+  .frd-code b{font-size:24px}
+}
+
+@keyframes frdFade{from{opacity:0}to{opacity:1}}
+@keyframes frdPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes frdUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.frd-ov,.frd-box{animation:none!important}}
+
+/* ───── Invitations : bouton dans la salle d'attente + liste ───── */
+.frd-invbtn{width:auto!important;white-space:nowrap;border-radius:99px;padding:8px 14px!important;font-weight:800}
+.frd-invbox{height:auto!important;max-height:min(600px,calc(100dvh - 32px))}
+.frd-invsub{display:block;color:var(--mute,#94a3b8);font-weight:600;line-height:1.4}
+@media(max-width:560px){.frd-invbox{max-height:82dvh}}
+
+/* ───── Notification d'invitation (façon notif de téléphone) ───── */
+.frd-notifs{position:fixed;z-index:9600;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);
+  width:min(420px,calc(100vw - 20px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.frd-notif{pointer-events:auto;position:relative;overflow:hidden;padding:9px 12px 13px;border-radius:22px;touch-action:pan-x;
+  background:rgba(20,28,63,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(165,180,252,.3);box-shadow:0 16px 44px rgba(0,0,0,.55);
+  animation:frdNIn .45s cubic-bezier(.2,1.15,.3,1) both;transition:transform .2s,opacity .2s}
+.frd-notif.out{animation:frdNOut .26s ease-in forwards}
+.frd-nt-app{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mute,#94a3b8)}
+.frd-nt-app small{font-size:11px;font-weight:700;text-transform:none;letter-spacing:0}
+.frd-nt-main{display:flex;align-items:center;gap:10px}
+.frd-nt-main .frd-info small{white-space:normal;color:var(--ink,#e5e7fb);opacity:.85}
+.frd-nt-main .frd-ib{min-width:44px;height:44px;border-radius:50%;font-size:19px;font-weight:900;padding:0!important}
+.frd-nt-ok{background:linear-gradient(135deg,#34d399,#22d3ee)!important;color:#04202b!important;box-shadow:0 6px 16px rgba(52,211,153,.4)!important}
+.frd-nt-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;
+  background:linear-gradient(90deg,var(--acc2,#818cf8),var(--acc,#22d3ee));animation:frdNBar linear forwards}
+@keyframes frdNIn{from{opacity:0;transform:translateY(-130%) scale(.96)}to{opacity:1;transform:none}}
+@keyframes frdNOut{to{opacity:0;transform:translateY(-130%) scale(.96)}}
+@keyframes frdNBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.frd-notif,.frd-nt-bar{animation-duration:.01s!important}}

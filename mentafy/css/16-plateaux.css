@@ -1,0 +1,113 @@
+/* Mentafy — Plateaux Échecs / Puissance 4 / Barricade : grands, centrés, sans vide
+   Grand écran : [abandon + chat] | PLATEAU | [joueurs, tour, réactions collés les uns sous les autres]
+   Chargé APRÈS 15-amis.css (il surcharge 02, 05 et 13).
+   Réglages :
+     --mfy-fit  = hauteur réservée au-dessus du plateau (plus petit => plateau plus grand)
+     --mfy-side = largeur de la colonne de droite (joueurs / réactions)
+     --mfy-left = largeur de la colonne de gauche (abandon / chat)                      */
+
+.chess-layout{
+  --mfy-side:360px;
+  --mfy-left:320px;
+  --mfy-gap:22px;
+  --mfy-vh:100vh;
+  --mfy-vw:100vw;
+  --mfy-fit:120px;
+  --mfy-wcut:520px;                                /* largeur réservée au panneau (2 colonnes) */
+  --mfy-av:calc(var(--mfy-vh) - var(--mfy-fit));   /* hauteur disponible */
+}
+/* Ordinateur : le site est zoomé à 80 % (html{zoom:.8}) => vh/vw sont rétrécis, on compense */
+@media (min-width:900px){
+  .chess-layout{--mfy-vh:125vh;--mfy-vw:125vw;--mfy-fit:145px}
+}
+/* 3 colonnes : plus de largeur réservée */
+@media (min-width:1100px){
+  .chess-layout{--mfy-wcut:790px}
+}
+
+/* Largeur de la colonne du plateau */
+.chess-layout{ /* Échecs */
+  --mfy-bsz:clamp(380px, min(var(--mfy-av), calc(var(--mfy-vw) - var(--mfy-wcut))), 1100px);
+}
+.chess-layout.bc-layout{ /* Barricade (pastilles + cadre en plus) */
+  --mfy-bsz:clamp(380px, min(calc(var(--mfy-av) - 90px), calc(var(--mfy-vw) - var(--mfy-wcut))), 960px);
+}
+.chess-layout.bc-layout:has(.c4card){ /* Puissance 4 : plateau 7x6, plus large que haut */
+  --mfy-bsz:clamp(420px, min(calc((var(--mfy-av) - 90px) * 1.17), calc(var(--mfy-vw) - var(--mfy-wcut))), 1150px);
+}
+
+/* Pas de bloc vide quand rien n'a été capturé */
+.chess-side .capt:empty{display:none}
+
+/* Logo « Mentafy » masqué pendant ces parties : gagne de la hauteur pour le plateau */
+#app:has(.chess-layout) > :first-child:not(.card){display:none!important}
+
+@media (min-width:760px){
+  /* La zone de jeu peut s'élargir */
+  #app.room-wide:has(.chess-layout){max-width:1900px!important}
+
+  /* 2 colonnes (écran moyen) : plateau + panneau, centrés, y compris contre un bot */
+  #app .chess-layout,
+  #app .chess-layout.bot-match,
+  #app .chess-layout.bc-layout,
+  #app .chess-layout.bc-layout.bot-match{
+    display:grid!important;
+    grid-template-columns:minmax(0,var(--mfy-bsz)) minmax(300px,var(--mfy-side))!important;
+    justify-content:center!important;
+    align-items:start!important;
+    gap:var(--mfy-gap)!important;
+    width:100%;
+    max-width:none;
+    margin:0 auto;
+  }
+  #app .chess-layout .chess-board-area,
+  #app .chess-layout.bot-match .chess-board-area{width:100%!important;justify-self:center}
+  #app .chess-layout .chess-side,
+  #app .chess-layout.bot-match .chess-side{width:100%!important;justify-self:start}
+
+  /* Puissance 4 : la zone de jeu prend toute la largeur de sa carte */
+  .chess-layout .c4card .c4wrap{width:100%;max-width:none;margin-left:auto;margin-right:auto}
+}
+
+/* 3 colonnes (grand écran) : [abandon + chat] | PLATEAU | [joueurs, tour, réactions] */
+@media (min-width:1100px){
+  #app .chess-layout,
+  #app .chess-layout.bot-match,
+  #app .chess-layout.bc-layout,
+  #app .chess-layout.bc-layout.bot-match{
+    grid-template-columns:auto minmax(0,var(--mfy-bsz)) auto!important;
+    grid-template-rows:auto auto auto 1fr!important;
+    grid-auto-flow:row dense;
+    column-gap:var(--mfy-gap)!important;
+    row-gap:12px!important;
+  }
+  /* le panneau n'est plus une boîte : ses cartes se placent directement dans la grille */
+  #app .chess-layout .chess-side,
+  #app .chess-layout.bot-match .chess-side{display:contents!important}
+
+  .chess-layout .chess-board-area{grid-column:2;grid-row:1/span 4}
+
+  /* colonne de droite : joueurs, tour, réactions */
+  .chess-layout .chess-side > :nth-child(-n+3){grid-column:3;width:var(--mfy-side);box-sizing:border-box;align-self:start}
+  .chess-layout .chess-side > :nth-child(1){grid-row:1}
+  .chess-layout .chess-side > :nth-child(2){grid-row:2}
+  .chess-layout .chess-side > :nth-child(3){grid-row:3}
+
+  /* colonne de gauche : bouton abandonner en haut + chat juste en dessous.
+     Les deux occupent la même zone de la grille ; le chat est décalé de la hauteur du bouton
+     (--mfy-resign-h, mesurée par 17-chat.js ; 56px par défaut). */
+  .chess-layout .chess-side > :has(#resign),
+  .chess-layout .chess-side > :has(#forfait),
+  .chess-layout .chess-side > #resign,
+  .chess-layout .chess-side > #forfait,
+  .chess-layout .chess-side > .resign,
+  .chess-layout .chess-side > .game-chat,
+  .chess-layout .chess-side > :has(.chat-list){grid-column:1;grid-row:1/span 4;width:var(--mfy-left);box-sizing:border-box;align-self:start;margin:0}
+  .chess-layout .chess-side > :has(#resign),
+  .chess-layout .chess-side > :has(#forfait),
+  .chess-layout .chess-side > #resign,
+  .chess-layout .chess-side > #forfait,
+  .chess-layout .chess-side > .resign{position:relative;z-index:2}
+  .chess-layout .chess-side:is(:has(#resign),:has(#forfait),:has(.resign)) > :is(.game-chat,:has(.chat-list)):not(:has(#resign)):not(:has(#forfait)){margin-top:calc(var(--mfy-resign-h,56px) + 12px)}
+  .chess-layout .chess-side .chat-list{min-height:200px;max-height:min(420px,50vh)}
+}

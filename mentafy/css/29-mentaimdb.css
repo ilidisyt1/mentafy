@@ -1,0 +1,170 @@
+/* Mentafy — Mentaimdb (tout sous .im) + couleur de carte .g-imdb. Chargé après 28-jojo-intro.css.
+   Pour changer les couleurs : #f5c518 (or) = note / étoiles, variables --imc1 / --imc2 pour la carte du lobby. */
+.g-imdb{--imc1:#f5c518;--imc2:#7a5a00}
+.mh-g.g-imdb .mh-art,.mh-sheet.g-imdb .mh-sh-art,.mh-daily.g-imdb .mh-dmed,.pub-ic.g-imdb,.lob-ic.g-imdb,.lobby-grid.g-imdb .lob-ic{
+  background:linear-gradient(135deg,#f5c518,#b8860b 60%,#3a2a00)!important}
+
+.im{display:flex;flex-direction:column;gap:12px;max-width:860px;margin:0 auto;width:100%}
+
+/* ───── scores ───── */
+.im-top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.im-p{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:0}
+.im-p>div{display:flex;flex-direction:column;min-width:0}
+.im-p b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.im-p>.im-sc{margin-left:auto;font-size:32px;font-weight:900;color:#f5c518;text-shadow:0 0 18px rgba(245,197,24,.55)}
+.im-vs{font-weight:800;opacity:.6}
+
+/* ───── carte du film : affiche + fond flou ───── */
+.im-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:20px 22px;
+  background:linear-gradient(135deg,rgba(30,34,60,.95),rgba(14,16,32,.95))}
+.im-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.4) brightness(.4);
+  transform:scale(1.15);opacity:0;transition:opacity .8s ease;pointer-events:none}
+.im-bg.on{opacity:1}
+.im-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,24,.1),rgba(8,10,24,.55))}
+.im-hero>*:not(.im-bg){position:relative;z-index:1}
+.im-poster{position:relative;flex:0 0 auto;width:clamp(110px,22vw,170px);aspect-ratio:2/3;border-radius:12px;overflow:hidden;
+  background:linear-gradient(160deg,#2a2f55,#12142a);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16);transform:rotate(-2.5deg);
+  transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.im-poster:hover{transform:rotate(0) scale(1.04)}
+.im-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.im-poster img.ld{opacity:1}
+.im-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,64px);opacity:.75}
+.im-ph.wait{animation:imShim 1.2s ease-in-out infinite}
+.im-stamp{position:absolute;left:0;right:0;bottom:0;padding:26px 6px 10px;text-align:center;opacity:0;transform:translateY(12px);pointer-events:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.85) 60%);transition:opacity .4s,transform .4s}
+.im-stamp.show{opacity:1;transform:none}
+.im-stamp span{font-size:clamp(24px,5vw,34px);font-weight:900;color:#f5c518;text-shadow:0 0 18px rgba(245,197,24,.8);font-variant-numeric:tabular-nums}
+.im-info{flex:1;min-width:0;text-align:left}
+.im-info h2{margin:10px 0 8px;font-size:clamp(22px,4.6vw,36px);line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.im-info small{display:block;opacity:.85}
+.im-ty{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(245,197,24,.2);color:#f5c518;font-weight:800;font-size:13px;border:1px solid rgba(245,197,24,.35)}
+
+/* ───── saisie ───── */
+.im-form label{display:block;font-weight:700;margin-bottom:6px}
+.im-form label small{opacity:.7;font-weight:600}
+.im-in{display:flex;gap:8px}
+.im-in input{flex:1;min-width:0;font-size:28px;text-align:center;font-weight:900;padding:10px}
+.im-in button{padding:10px 22px;font-size:18px}
+.im-big{font-size:1.4em;color:#f5c518}
+.im-ban{margin-bottom:8px}
+
+/* curseur : zone encore possible en or, essais en pastilles, essai adverse en « fantôme » 0,8 s */
+.im-sl{position:relative;height:50px;margin-top:10px}
+.im-rg{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:24px;width:100%;height:12px;margin:0;border-radius:99px;outline:0;z-index:2;
+  background:linear-gradient(90deg,rgba(255,255,255,.09) calc(13px + (100% - 26px)*var(--lo,0)),#f5c518 calc(13px + (100% - 26px)*var(--lo,0)),#f59e0b calc(13px + (100% - 26px)*var(--hi,1)),rgba(255,255,255,.09) calc(13px + (100% - 26px)*var(--hi,1)))}
+.im-rg::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;cursor:grab;border:2px solid #fff;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c518 60%,#b8860b);box-shadow:0 0 16px rgba(245,197,24,.75),0 3px 8px rgba(0,0,0,.5)}
+.im-rg::-moz-range-thumb{width:22px;height:22px;border-radius:50%;cursor:grab;border:2px solid #fff;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c518 60%,#b8860b);box-shadow:0 0 16px rgba(245,197,24,.75)}
+.im-rg::-moz-range-track{background:transparent}
+.im-mks{position:absolute;inset:0;pointer-events:none;z-index:3}
+.im-mk{position:absolute;top:30px;left:calc(13px + (100% - 26px)*var(--p,0));width:8px;height:22px;margin:-11px 0 0 -4px;border-radius:4px;opacity:.9;
+  background:#3b82f6;box-shadow:0 0 8px #3b82f6}
+.im-mk.dn{background:#f97316;box-shadow:0 0 8px #f97316}
+.im-mk.ok{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.im-gh{position:absolute;top:0;left:calc(13px + (100% - 26px)*var(--p,0));transform:translateX(-50%);opacity:0;pointer-events:none;z-index:4}
+.im-gh b{display:block;padding:2px 10px;border-radius:99px;font-size:15px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.5);position:relative}
+.im-gh b::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;opacity:0}
+.im-gh.show{animation:imGh .8s ease forwards}
+.im-ticks{display:flex;justify-content:space-between;font-size:12px;opacity:.55;padding:0 6px;margin-top:-4px}
+.im-steps{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.im .im-steps button{min-width:0;width:auto;padding:6px 14px;font-size:14px;font-weight:800;border-radius:999px;
+  background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;color:inherit}
+
+/* ───── colonnes ───── */
+.im-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.im-col h3{margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.im-col.me{border-top:3px solid #f5c518}
+.im-col.op{border-top:3px solid #ec4899}
+.im-rn{font-size:13px;opacity:.85;min-height:18px;margin-bottom:8px}
+.im-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.im-g{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(127,127,127,.14);border-left:4px solid transparent}
+.im-g:first-child{animation:imLi .35s cubic-bezier(.3,1.4,.5,1)}
+.im-g b{font-size:20px;font-variant-numeric:tabular-nums}
+.im-d{font-size:14px}
+.im-g.up{border-left-color:#3b82f6}
+.im-g.dn{border-left-color:#f97316}
+.im-g.ok{border-left-color:#22c55e;background:rgba(34,197,94,.2)}
+.im-t{font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.im-t.t5{background:#dc2626;color:#fff}.im-t.t4{background:#ea580c;color:#fff}.im-t.t3{background:#f59e0b;color:#3b2a00}
+.im-t.t2{background:rgba(250,204,21,.25);color:#fde68a}.im-t.t1{background:rgba(56,189,248,.25);color:#bae6fd}.im-t.t0{background:rgba(99,102,241,.3);color:#c7d2fe}
+.im-none{opacity:.6;font-size:13px;padding:6px}
+
+/* adversaire : indices cachés, juste son nombre qui apparaît 0,8 s */
+.im-oppst{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px;gap:8px;text-align:center}
+.im-pop{min-height:1.15em;font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1;color:#f5c518;opacity:0;text-shadow:0 0 26px rgba(245,197,24,.65);font-variant-numeric:tabular-nums}
+.im-pop.show{animation:imPopN .8s ease forwards}
+.im-think{font-size:14px;opacity:.8}
+.im-tm{display:block;text-align:center;opacity:.45;font-size:11px;padding:2px 10px}
+
+/* ───── animations ───── */
+.im-enter .im-hero{animation:imIn .55s cubic-bezier(.3,1.3,.5,1)}
+.im-enter .im-poster{animation:imPost .7s cubic-bezier(.3,1.5,.5,1)}
+.im-enter .im-mid,.im-enter .im-cols{animation:imIn .5s .1s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes imIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes imPost{from{opacity:0;transform:rotate(-12deg) scale(.7)}to{opacity:1;transform:rotate(-2.5deg) scale(1)}}
+@keyframes imShim{0%,100%{opacity:.25}50%{opacity:.7}}
+@keyframes imLi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes imGh{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}14%{opacity:1;transform:translate(-50%,0) scale(1.15)}24%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px) scale(.95)}}
+@keyframes imPopN{0%{opacity:0;transform:scale(.5)}14%{opacity:1;transform:scale(1.18)}24%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+
+@media (max-width:640px){
+  .im-cols{grid-template-columns:1fr}.im-l{max-height:220px}
+  .im-hero{flex-direction:column;text-align:center;padding:18px 14px}
+  .im-info{text-align:center}
+  .im-poster{width:130px}
+}
+@media (prefers-reduced-motion:reduce){.im *{animation-duration:.01s!important;transition:none!important}.im-pop.show,.im-gh.show{animation-duration:.8s!important}}
+
+/* ───── TOUT SUR UN ÉCRAN : .im remplit la hauteur restante (min-height posée par imFit() en JS) ; les listes défilent à l’intérieur ───── */
+.im{height:auto;min-height:470px;gap:6px;overflow:visible}
+.im>.card{padding:6px 12px;margin:0;flex:0 0 auto}
+.im-top{flex-wrap:nowrap;padding:4px 12px!important}
+.im-p{flex:1 1 0;gap:8px}
+.im-p>:first-child{width:36px!important;height:36px!important;min-width:36px;flex:0 0 36px}
+.im-p>:first-child *{max-width:100%;max-height:100%}
+.im-p>.im-sc{font-size:22px}
+.im-p small{font-size:11px}
+.im-hero{gap:14px;padding:6px 14px!important}
+.im-poster{width:auto;height:clamp(70px,12vh,110px)}
+.im-stamp{padding:12px 4px 4px}
+.im-stamp span{font-size:clamp(14px,2.6vh,22px)}
+.im-info h2{margin:3px 0;font-size:clamp(17px,3vw,26px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.im-info small{font-size:12px}
+.im-ty{font-size:11px;padding:2px 9px}
+/* saisie : − − [note] + + Valider sur UNE ligne, curseur dessous */
+.im-in{gap:6px;align-items:stretch}
+.im-in input{flex:1 1 120px;font-size:22px;padding:4px 8px}
+.im-in input::placeholder{font-size:14px;font-weight:700}
+.im .im-in button{padding:4px 18px;font-size:16px;margin:0}
+.im .im-in .im-st{flex:0 0 auto;padding:4px 10px;font-size:13px;font-weight:800;border-radius:999px;
+  background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;color:inherit}
+.im-sl{height:34px;margin-top:4px}
+.im-rg{top:14px}
+.im-mk{top:20px;height:18px}
+.im-mid .banner{padding:6px 10px;margin:0 0 4px}
+/* colonnes : prennent tout l’espace restant (minimum 130 px) */
+.im-cols{flex:1 1 130px;min-height:130px;gap:8px;grid-template-rows:minmax(0,1fr)}
+.im-col{display:flex;flex-direction:column;min-height:0;padding:6px 10px!important;overflow:hidden}
+.im-col h3{font-size:15px;margin:0 0 2px}
+.im-rn{margin-bottom:4px;font-size:12px;min-height:0}
+.im-l{flex:1 1 0;min-height:0;max-height:none;gap:4px}
+.im-g{padding:3px 10px}
+.im-g b{font-size:16px}
+.im-oppst{flex:1;min-height:0}
+.im-pop{font-size:clamp(32px,7vh,56px)}
+/* pied : réactions + mention TMDB + abandon sur une ligne */
+.im-foot{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.im-foot .emos{display:flex;gap:4px;flex-wrap:nowrap;margin:0;flex:0 0 auto}
+.im .im-foot .em{width:32px!important;height:32px!important;min-width:0!important;padding:0!important;font-size:16px!important;line-height:1;border-radius:10px}
+.im .im-foot button.resign,.im .im-foot #imforfait{width:auto!important;margin:0 0 0 auto;padding:4px 10px;font-size:12px;flex:0 0 auto}
+.im .im-tm{flex:1 1 0;min-width:0;text-align:center;font-size:9px;line-height:1.15;padding:0;margin:0}
+@media (max-width:640px){
+  .im-cols{grid-template-columns:1fr 1fr}
+  .im-hero{flex-direction:row;text-align:left;padding:6px 10px!important;gap:10px}
+  .im-info{text-align:left}
+  .im-g{grid-template-columns:auto 1fr;gap:2px 8px}
+  .im-g .im-t{grid-column:1/-1;justify-self:start}
+  .im-d{font-size:12px}
+  .im-foot{flex-wrap:wrap}.im .im-tm{flex:1 0 100%;order:3}
+}

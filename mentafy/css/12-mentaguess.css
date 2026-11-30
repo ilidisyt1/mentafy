@@ -1,0 +1,142 @@
+/* Mentafy — Mentaguess (« Qui est-ce ? ») : plateau, cartes, questions, animations */
+#app:has(.gu-wrap){max-width:1180px}
+.gu-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gu-wrap .card{margin:0}
+.gu-top,.gu-rest,.gu-main,.gu-sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gu-sec:empty{display:none}
+
+/* barre du haut : joueurs + infos */
+.gu-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:900px){.gu-bar{grid-template-columns:minmax(300px,400px) minmax(0,1fr)}}
+.gu-bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.gu-bh b{font-size:16px}
+.gu-bh small{color:var(--mute)}
+.gu-info{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.gu-info b{font-size:18px}
+
+/* bas : plateau réduit + colonne perso secret */
+.gu-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;grid-template-areas:"sec" "board" "rest"}
+@media(min-width:1000px){.gu-bottom{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"board sec" "board rest"}}
+.gu-main{grid-area:board}
+.gu-sec{grid-area:sec}
+.gu-rest{grid-area:rest}
+
+/* plateau */
+.gu-boardcard{padding:12px}
+.gu-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto}
+@media(max-width:720px){.gu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
+.gu-c{position:relative;aspect-ratio:3/4;perspective:800px;cursor:pointer;border-radius:14px;transition:transform .2s,filter .2s,box-shadow .2s;user-select:none;-webkit-user-select:none}
+.gu-c:hover{transform:translateY(-4px) scale(1.05) rotate(-.6deg);z-index:2}
+.gu-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.gu-f,.gu-b{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gu-f{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--c1),var(--c2));border:3px solid rgba(255,255,255,.42);box-shadow:0 8px 18px #0007,inset 0 1px 0 #ffffff3d}
+.gu-f:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,#ffffff44,#0000 62%),linear-gradient(115deg,#ffffff26 0,#fff0 38%)}
+.gu-fig{position:relative;z-index:1;flex:1;display:block;min-height:0;padding:5px 4px 0}
+.gu-svg{width:100%;height:100%;display:block}
+.gu-nm{position:relative;z-index:1;display:block;text-align:center;font-size:12px;font-weight:800;margin:0 5px 5px;padding:2px 4px 3px;border-radius:99px;background:#fffffff2;color:#24153a;border:2px solid #24153a;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){.gu-nm{font-size:10.5px;margin:0 3px 3px}}
+.gu-b{transform:rotateX(180deg);display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1b2140,#1b2140 8px,#222a52 8px,#222a52 16px);border:2px solid #2d3766;box-shadow:inset 0 0 18px #0009}
+.gu-b i{font-style:normal;font-size:28px;color:#fb7185;opacity:.75;text-shadow:0 0 12px #fb718566}
+.gu-c.down .gu-in{transform:rotateX(180deg)}
+.gu-c.down:hover{transform:none}
+.gu-c.fl .gu-in{animation:guflip .62s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--k,0)*70ms)}
+.gu-c.ufl .gu-in{animation:guunflip .55s cubic-bezier(.3,.7,.3,1) both}
+@keyframes guflip{from{transform:rotateX(0)}60%{transform:rotateX(200deg)}to{transform:rotateX(180deg)}}
+@keyframes guunflip{from{transform:rotateX(180deg)}to{transform:rotateX(0)}}
+.gu-grid.intro .gu-c{animation:guin .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--n)*32ms)}
+@keyframes guin{from{opacity:0;transform:translateY(24px) scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+.gu-c.sel{transform:translateY(-6px) scale(1.08);z-index:3}
+.gu-c.sel .gu-f{border-color:var(--acc);box-shadow:0 0 0 3px #22d3ee66,0 0 26px #22d3eeaa}
+.gu-c.mine .gu-f{border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf2455,0 0 22px #fbbf2466}
+.gu-c.theirs .gu-f{border-color:#fb7185;box-shadow:0 0 0 2px #fb718555,0 0 24px #fb718577;animation:guglow 1.3s ease-in-out infinite}
+.gu-c.gi .gu-f{filter:saturate(1.2)}
+@keyframes guglow{50%{box-shadow:0 0 0 4px #fb718566,0 0 34px #fb7185cc}}
+.gu-grid.locked .gu-c:not(.mine){cursor:default;opacity:.55;filter:grayscale(.4)}
+.gu-grid.locked .gu-c:hover{transform:none}
+.gu-grid.guessing .gu-c:not(.down){cursor:crosshair;animation:gupulse 1.3s ease-in-out infinite}
+.gu-grid.guessing .gu-c:not(.down):nth-child(odd){animation-delay:.3s}
+@keyframes gupulse{50%{transform:scale(1.035)}}
+.gu-tag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:900;padding:2px 8px;border-radius:99px;white-space:nowrap;z-index:4;box-shadow:0 3px 8px #0008}
+.gu-tag.me{background:#fbbf24;color:#3a2600}
+.gu-tag.op{background:#fb7185;color:#3a0010}
+.gu-auto{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:var(--mute);cursor:pointer}
+.gu-auto input{width:auto;margin:0;accent-color:var(--acc)}
+
+/* ===== mon personnage secret : grand et mis en valeur ===== */
+.gu-mysec{position:relative;overflow:hidden;border:1px solid #fbbf2466;background:radial-gradient(circle at 50% 0,#fbbf2426,#0000 70%),var(--glass);display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-areas:"p l" "p t";column-gap:14px;align-items:center;text-align:left}
+#app .gu-mysec label{grid-area:l;align-self:end;color:#fbbf24;font-weight:900;letter-spacing:.5px}
+#app .gu-mysec small{grid-area:t;align-self:start;color:var(--mute);line-height:1.35}
+.gu-sc{grid-area:p;width:100%;margin:6px 0 4px}
+.gu-sc .gu-c{cursor:default}
+.gu-sc .gu-c:hover{transform:none}
+.gu-c.hero{border-radius:16px}
+.gu-c.hero .gu-f,.gu-c.hero .gu-b{border-radius:16px}
+.gu-c.hero .gu-f{border:3px solid #fbbf24;animation:guhero 2.4s ease-in-out infinite}
+.gu-c.hero .gu-nm{font-size:14px;font-weight:900;color:#24153a}
+.gu-c.hero .gu-tag{top:-11px;font-size:11px;padding:3px 10px}
+@keyframes guhero{50%{box-shadow:0 0 0 5px #fbbf2466,0 0 38px #fbbf24b0,0 10px 24px #0008}}
+@media(min-width:1000px){
+.gu-mysec{display:block;text-align:center;padding:16px 16px 14px}
+.gu-sc{width:210px;margin:12px auto 10px}
+.gu-c.hero .gu-nm{font-size:18px;padding:3px 6px 4px}
+.gu-c.hero .gu-tag{font-size:12px}
+}
+
+/* ===== questions : panneau large en haut ===== */
+.gu-qp{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:1px solid #22d3ee44;background:linear-gradient(180deg,#22d3ee12,#0000 60%),var(--glass)}
+.gu-qp.off .gu-cats,.gu-qp.off .gu-ql{opacity:.3;pointer-events:none}
+.gu-qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gu-qh label{font-size:14px;font-weight:900;letter-spacing:.5px;margin:0}
+#app .gu-gbtn{width:auto;padding:8px 16px;font-size:13px;font-weight:800;white-space:nowrap}
+.gu-cats{display:flex;flex-wrap:wrap;gap:8px}
+.gu-cat{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:800;cursor:pointer;background:var(--glass);border:1px solid var(--line);color:var(--ink);transition:.2s;user-select:none}
+.gu-cat:hover{border-color:var(--acc);transform:translateY(-1px)}
+.gu-cat.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06122a;border-color:transparent;box-shadow:0 4px 14px #22d3ee44}
+.gu-ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+@media(max-width:600px){.gu-ql{grid-template-columns:minmax(0,1fr)}}
+#app .gu-q{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:10px 14px;border-radius:14px;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;background:var(--glass);border:1px solid var(--line);color:var(--ink);transition:.18s;animation:guq .35s both}
+#app .gu-q:hover{border-color:var(--acc);background:#22d3ee1f;transform:translateY(-2px);box-shadow:0 6px 16px #0004}
+#app .gu-q:active{transform:scale(.98)}
+#app .gu-q.used,#app .gu-q:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed;transform:none;box-shadow:none;background:var(--glass);border-color:var(--line)}
+.gu-q span{min-width:0}
+@keyframes guq{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gu-gc b{font-size:18px}
+
+/* chrono */
+.gu-tm{width:100%;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.gu-tt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:800}
+.gu-tn{font-size:28px;font-weight:900;min-width:2ch;text-align:right;line-height:1;font-variant-numeric:tabular-nums;color:#22d3ee;display:inline-block}
+.gu-tb{height:10px;border-radius:99px;background:#ffffff1c;overflow:hidden;box-shadow:inset 0 1px 3px #0006}
+.gu-tb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .25s linear}
+.gu-tm.elim .gu-tn{color:#fbbf24}
+.gu-tm.elim .gu-tb i{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.gu-tm.low .gu-tn{color:#fb7185;animation:gutick .5s ease-in-out infinite}
+.gu-tm.low .gu-tb i{background:linear-gradient(90deg,#fb7185,#ef4444)}
+@keyframes gutick{50%{transform:scale(1.28)}}
+.gu-to{color:#fbbf24;font-weight:800}
+
+/* réponse */
+.gu-last{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
+.gu-last small{width:auto}
+.gu-lq{font-size:15px;line-height:1.3}
+.gu-bdg{position:relative;font-size:24px;font-weight:900;letter-spacing:1px;padding:6px 24px;border-radius:16px;color:#fff}
+.gu-bdg.yes{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 22px #22c55e66}
+.gu-bdg.no{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 6px 22px #ef444466}
+.gu-bdg.pop{animation:gupop .7s cubic-bezier(.2,1.7,.3,1) both}
+.gu-bdg.no.pop{animation:gupop .45s cubic-bezier(.2,1.7,.3,1) both,gushake .5s .3s}
+.gu-bdg.yes.pop:after{content:"";position:absolute;inset:0;border-radius:16px;border:3px solid #86efac;animation:guring .8s ease-out both}
+@keyframes gupop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gushake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes guring{from{transform:scale(1);opacity:1}to{transform:scale(1.7,2.1);opacity:0}}
+
+/* historique */
+.gu-log{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto}
+.gu-log li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.3;padding:6px 8px;border-radius:10px;background:var(--glass)}
+.gu-log li span{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px}
+.gu-log li span.y{background:#22c55e33;color:#4ade80}
+.gu-log li span.n{background:#ef444433;color:#f87171}
+
+/* thème des cartes du menu / rooms publiques */
+.gcard.g-guess .gm-ban{background:linear-gradient(135deg,#312e81,#7c3aed 55%,#ec4899)}
+.pub-ic.g-guess{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.lobby-grid.g-guess .lob-s.f{border-color:#a78bfa66}

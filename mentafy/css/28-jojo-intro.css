@@ -1,0 +1,25 @@
+/* Mentafy — intro de lancement : le logo (couronne + MENTAFY + nom du jeu) entre par la DROITE
+   jusqu'au milieu, suivi d'une volée de ゴ « JoJo » qui tremblent autour.
+   La mise en page, la police et les tailles d'origine ne sont PAS touchées.
+   Couleurs : fond/anneaux/barre décalés vers le magenta (filter hue-rotate) ; couronne et ゴ en magenta/violet.
+   Chargé en dernier (après 27-noel.css). */
+
+/* Entrée du logo par la droite (propriété `translate`, ne gêne pas les autres animations) */
+.mfi .mfi-c{animation:jjoLogoIn .8s cubic-bezier(.16,.9,.3,1.12) both!important}
+
+/* Couleurs : on décale les teintes du fond vers le magenta */
+.mfi .mfi-bg,.mfi .mfi-ring,.mfi .mfi-bar{filter:hue-rotate(48deg) saturate(1.25)}
+
+/* Les ゴ */
+.jjo2-defs{position:absolute;width:0;height:0;overflow:hidden}
+.jjo2{position:absolute;z-index:0;left:50%;top:50%;width:calc(var(--w)*1vmin);aspect-ratio:790/800;margin:calc(var(--w)*-.5vmin) 0 0 calc(var(--w)*-.5vmin);translate:var(--x) var(--y);rotate:var(--r);pointer-events:none;animation:jjoGoIn .75s cubic-bezier(.16,.9,.3,1.12) both var(--d)}
+.jjo2 svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 .35vmin #fff) drop-shadow(0 0 1.2vmin rgba(255,45,149,.75));animation:jjoShake .16s steps(2) infinite calc(var(--d) + .75s)}
+
+@keyframes jjoLogoIn{from{translate:120vw 0}to{translate:0 0}}
+@keyframes jjoGoIn{from{translate:calc(120vw + var(--x)) var(--y)}to{translate:var(--x) var(--y)}}
+@keyframes jjoShake{0%{transform:translate(-.5vmin,.35vmin)}100%{transform:translate(.5vmin,-.35vmin)}}
+
+/* Animations réduites : pas d'entrée, pas de tremblement */
+.mfi.fast .mfi-c{animation:none!important}
+.mfi.fast .jjo2,.mfi.fast .jjo2 svg{animation:none}
+@media (prefers-reduced-motion:reduce){.mfi .mfi-c{animation:none!important}.jjo2,.jjo2 svg{animation:none}}

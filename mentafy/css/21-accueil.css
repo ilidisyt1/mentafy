@@ -1,0 +1,283 @@
+/* Mentafy — Accueil v4 « Le chalet » (chargé après 20-mentafruit.css).
+   Mise en page : menu latéral collant (compte, code, rooms publiques) + colonne principale (bandeau, cadeau du jour, quêtes, jeux).
+   Sur téléphone / tablette, tout passe en une seule colonne (l'ordre est réglé avec `order`).
+   Tout est sous #app.mh (la page d'accueil) ou .mh-ov (fiche détail d'un jeu) : rien d'autre n'est touché.
+   Les couleurs de chaque jeu viennent de .g-<jeu> (--g1, --g2, --r) définies dans 13-refonte.css.
+   Pour changer les couleurs : modifie les variables --mh-* juste en dessous (le thème Noël les remplace dans 27-noel.css). */
+
+#app.mh,.mh-ov{
+  --mh-bg:#100d26;--mh-s1:#1a1640;--mh-s2:#262063;--mh-line:rgba(196,186,255,.17);
+  --mh-tx:#f4f1ff;--mh-mu:#aaa6d4;--mh-y:#ffcf4a;--mh-yd:#2b1d00;--mh-ok:#34d399;--mh-rad:26px;
+  font-family:"Bricolage Grotesque",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app.mh{max-width:1320px!important;color:var(--mh-tx);padding:calc(14px + env(safe-area-inset-top,0px)) 20px 40px}
+/* Centrage de secours (zéro spécificité : si 01-base définit déjà #app, c'est lui qui gagne) */
+:where(#app.mh){margin-left:auto;margin-right:auto;box-sizing:border-box}
+#app.mh>*{animation:none!important}
+.mh-wrap{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:22px 26px;align-items:start;animation:mhIn .45s ease both}
+@keyframes mhIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Fond : une seule nappe, plus de grille */
+body:has(#app.mh){background:#100d26}
+body:has(#app.mh):before,body:has(#app.mh):after{display:none!important}
+body:has(#app.mh) .bg{background:radial-gradient(70% 45% at 88% -8%,rgba(139,92,246,.3),transparent 70%),radial-gradient(55% 35% at 0% 100%,rgba(255,207,74,.07),transparent 70%),#100d26!important}
+
+/* ───── Colonnes ───── */
+.mh-side{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 28px);overflow-y:auto;overflow-x:hidden;padding:2px;scrollbar-width:none;min-width:0}
+.mh-side::-webkit-scrollbar{display:none}
+.mh-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.mh-foot{grid-column:1/-1}
+
+/* ───── Marque + actions ───── */
+.mh-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.mh-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mh-logo{position:relative;display:block;width:38px;height:38px;flex:none}
+.mh-logo>svg{width:38px;height:38px;display:block;transition:transform .3s}
+.mh-hat{display:none!important}
+.mh-brand b{font-size:26px;font-weight:800;letter-spacing:-.04em}
+.mh-brand:hover .mh-logo>svg{animation:mhWig .6s}
+#app.mh .mh-acts{display:flex;gap:8px;margin:0}
+#app.mh .mh-acts button{height:44px;min-width:44px;padding:0 14px;border-radius:14px;background:var(--mh-s1);border:1px solid var(--mh-line);color:var(--mh-tx);box-shadow:none;font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;filter:none}
+#app.mh .mh-acts button:hover{background:var(--mh-s2)}
+
+/* ───── Carte compte ───── */
+.mh-prof{padding:14px;border-radius:var(--mh-rad);background:var(--mh-s1);border:1px solid var(--mh-line)}
+.mh-pr-top{display:flex;align-items:center;gap:12px}
+.mh-prof .avw{position:relative;flex:none;cursor:pointer}
+.mh-prof .av.big{width:60px;height:60px;font-size:24px;animation:none;box-shadow:0 0 0 3px var(--mh-y)}
+.mh-prof .avw .cam{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;border-radius:50%;background:var(--mh-s2);border:1px solid var(--mh-line)}
+.mh-pr-n{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.mh-pr-n b{font-size:18px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-pr-n small{color:var(--mh-mu);font-size:12.5px}
+.mh-pr-n .hxp-chip{align-self:flex-start;margin-top:3px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c1,#818cf8),var(--c2,#a855f7))}
+#app.mh .mh-pr-tg{flex:none;width:40px;height:40px;padding:0;border-radius:12px;background:transparent;border:1px solid var(--mh-line);color:var(--mh-tx);box-shadow:none;font-size:15px;line-height:1;filter:none;transition:transform .25s,background .2s}
+#app.mh .mh-pr-tg:hover{background:var(--mh-s2);filter:none}
+#app.mh .mh-pr-tg.open{transform:rotate(180deg)}
+.mh-menu{display:grid;gap:2px;margin-top:12px;padding-top:8px;border-top:1px solid var(--mh-line)}
+.mh-menu[hidden]{display:none}
+.mh-menu:not([hidden]){animation:mhMenu .2s ease-out}
+#app.mh .mh-mi{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:14px;background:none;border:0;box-shadow:none;color:var(--mh-tx);font:inherit;filter:none;transition:background .2s,transform .2s}
+#app.mh .mh-mi:hover{background:rgba(255,255,255,.07);filter:none;transform:translateX(3px)}
+#app.mh .mh-mi span{grid-row:1/3;font-size:20px;text-align:center}
+#app.mh .mh-mi b{font-weight:700;font-size:14.5px}
+#app.mh .mh-mi small{color:var(--mh-mu);font-size:12px}
+#app.mh .mh-mi.out{margin-top:4px;border-top:1px solid var(--mh-line);border-radius:0 0 14px 14px;padding-top:11px}
+#app.mh .mh-mi.out b{grid-row:1/3;color:#ff9aa8}
+
+/* ───── Rejoindre une room + rooms publiques ───── */
+.mh-join,.mh-pub{padding:18px;border-radius:var(--mh-rad);background:var(--mh-s1);border:1px solid var(--mh-line)}
+.mh-join{background:linear-gradient(160deg,var(--mh-s2),var(--mh-s1))}
+.mh-join h2,.mh-pub h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--mh-tx)}
+.mh-join p{margin:6px 0 0;color:var(--mh-mu);font-size:13.5px;line-height:1.4}
+.mh-code{display:flex;gap:8px;margin-top:14px}
+#app.mh .mh-in{flex:1;min-width:0;height:52px;padding:0 8px;border-radius:14px;border:2px solid var(--mh-line);background:rgba(8,6,24,.55);color:var(--mh-tx);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:23px;letter-spacing:.3em;text-indent:.3em;text-align:center;text-transform:uppercase}
+#app.mh .mh-in:focus{border-color:var(--mh-y);box-shadow:0 0 0 3px rgba(255,207,74,.25)}
+#app.mh .mh-in::placeholder{color:rgba(170,166,212,.5)}
+#app.mh .mh-code button{height:52px;padding:0 18px;border-radius:14px;background:var(--mh-y);color:var(--mh-yd);font:inherit;font-weight:800;font-size:15px;box-shadow:none;transition:transform .15s,filter .2s}
+#app.mh .mh-code button:hover{filter:brightness(1.07);box-shadow:none}
+#app.mh .err{color:#ff9aa8;font-size:14px;min-height:0;margin-top:8px}
+#app.mh .err:empty{display:none}
+.mh-pubh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#app.mh .qa-badge{display:inline-flex!important;align-items:center;gap:6px;vertical-align:middle;margin-left:4px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mh-mu);font-size:12px;font-weight:700;letter-spacing:0}
+#app.mh .qa-badge.on{background:rgba(52,211,153,.16);color:#6ee7b7}
+#app.mh .mh-ic{width:38px;height:38px;padding:0;border-radius:12px;background:transparent;border:1px solid var(--mh-line);color:var(--mh-tx);box-shadow:none;font-size:17px;line-height:1;transition:transform .35s,background .2s}
+#app.mh .mh-ic:hover{background:var(--mh-s2);filter:none;transform:rotate(120deg)}
+#app.mh .publist{display:flex;flex-direction:column;gap:8px;max-height:230px;overflow:auto}
+#app.mh .pub-row{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:16px;border:1px solid var(--mh-line);background:rgba(255,255,255,.04);transition:transform .2s,border-color .2s}
+#app.mh .pub-row:hover{transform:translateX(4px);border-color:var(--mh-y)}
+#app.mh .pub-ic{width:40px;height:40px;font-size:21px;border-radius:12px;background:var(--mh-s2)}
+#app.mh .pub-info b{font-size:14.5px}
+#app.mh .pub-info small{color:var(--mh-mu)}
+#app.mh .pub-row button{padding:8px 14px;border-radius:12px;background:var(--mh-y);color:var(--mh-yd);font-weight:800;box-shadow:none}
+#app.mh .pub-empty{padding:16px 8px;color:var(--mh-mu);text-align:center;line-height:1.5;font-size:14px}
+
+/* ───── Bandeau d'accueil + cadeau du jour ───── */
+.mh-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.mh-greet{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;min-height:310px;padding:26px 28px;border-radius:32px;
+  background:radial-gradient(520px 260px at 0% 0%,rgba(139,92,246,.4),transparent 65%),radial-gradient(420px 240px at 100% 100%,rgba(255,207,74,.12),transparent 65%),var(--mh-s1);border:1px solid var(--mh-line)}
+.mh-greet>*:not(.mh-fl){position:relative;z-index:1}
+.mh-kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mh-date{padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.08);font-size:13px;font-weight:700;color:var(--mh-mu);text-transform:capitalize}
+.mh-noel{padding:5px 13px;border-radius:99px;background:var(--mh-y);color:var(--mh-yd);font-size:13px;font-weight:800}
+.mh-greet h1{margin:0;font-size:clamp(34px,4.4vw,58px);line-height:.98;font-weight:800;letter-spacing:-.045em;overflow-wrap:anywhere}
+.mh-greet p{margin:0;color:var(--mh-mu);font-size:16.5px;line-height:1.4;max-width:34ch}
+#app.mh .mh-dice{height:46px;padding:0 20px;border-radius:14px;background:transparent;color:var(--mh-tx);border:1.5px solid var(--mh-line);box-shadow:none;font:inherit;font-weight:700;font-size:15px;filter:none;transition:transform .2s,background .2s,border-color .2s}
+#app.mh .mh-dice:hover{background:rgba(255,255,255,.07);border-color:var(--mh-y);filter:none;transform:translateY(-2px) rotate(-1.5deg)}
+#app.mh .mh-de{display:inline-block;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+#app.mh .mh-dice:hover .mh-de{transform:rotate(200deg)}
+#app.mh .mh-dice.roll .mh-de{animation:mhRoll .48s ease-in}
+.mh-fl{position:absolute;inset:0;pointer-events:none;z-index:0}
+.mh-fl i{position:absolute;font-style:normal;font-size:44px;opacity:.22;animation:mhDrift 7s ease-in-out infinite}
+.mh-fl i:nth-child(1){right:7%;top:7%;--r0:-10deg}
+.mh-fl i:nth-child(2){right:22%;top:20%;--r0:8deg;animation-delay:-1.5s}
+.mh-fl i:nth-child(3){right:5%;top:26%;--r0:-6deg;animation-delay:-3s}
+.mh-fl i:nth-child(4){right:32%;top:5%;--r0:12deg;animation-delay:-4.5s;font-size:32px}
+.mh-fl i:nth-child(5){right:16%;top:36%;--r0:6deg;animation-delay:-2s;font-size:34px}
+
+.mh-daily{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;min-height:310px;padding:22px;border-radius:32px;color:#fff;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:14px;
+  background:linear-gradient(140deg,var(--g1,#6366f1),var(--g2,#8b5cf6));box-shadow:0 26px 50px -22px rgba(var(--r,99,102,241),.7);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .3s}
+.mh-daily:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(300px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.3),transparent 65%)}
+.mh-daily:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.24) 50%,transparent 62%);transform:translateX(-120%);animation:mhSheen 7s ease-in-out 1.5s infinite}
+.mh-daily:focus-visible{outline:3px solid var(--mh-y);outline-offset:3px}
+.mh-cap,.mh-rib{display:none}
+.mh-dtag{grid-column:1/-1;justify-self:start;padding:6px 14px;border-radius:99px;background:rgba(16,13,38,.5);font-weight:700;font-size:14px}
+.mh-dtx{grid-column:1;grid-row:2;align-self:end;min-width:0}
+.mh-dtx b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 14px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.mh-dtx p{margin:10px 0 16px;max-width:26ch;font-size:15px;line-height:1.35;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.mh-go{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;background:#fff;color:#1b1340;font-weight:800;font-size:15px;transition:gap .2s,box-shadow .2s}
+.mh-go i{font-style:normal;font-size:11px}
+.mh-daily:hover .mh-go{gap:14px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.mh-dmed{position:relative;grid-column:2;grid-row:2;align-self:center;justify-self:center;width:clamp(120px,12vw,170px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,255,255,.12) 64%);border:2px solid rgba(255,255,255,.5);
+  box-shadow:0 0 0 9px rgba(255,255,255,.09),0 22px 40px rgba(0,0,0,.28);animation:mhBob 4.5s ease-in-out infinite}
+.mh-dmed:before{content:"";position:absolute;inset:-20px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);animation:mhRing 22s linear infinite}
+.mh-dic{font-size:clamp(58px,6.4vw,88px);line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.mh-daily:hover .mh-dic{transform:scale(1.12) rotate(-8deg)}
+.mh-spk{position:absolute;font-size:22px;line-height:1;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.9);animation:mhTwinkle 2.6s ease-in-out infinite}
+
+/* Quêtes : le bloc garde son propre style, on lui donne juste la même forme */
+.mh-quest:empty{display:none}
+.mh-quest .card{border-radius:var(--mh-rad);background:var(--mh-s1);border-color:var(--mh-line);margin-bottom:0}
+
+/* ───── Liste des jeux ───── */
+.mh-gh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mh-gh h2{margin:0;font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.mh-gh h2 small{margin-left:8px;font-size:16px;font-weight:600;letter-spacing:0;color:var(--mh-mu)}
+.mh-vis{display:flex;align-items:center;gap:10px;color:var(--mh-mu);font-size:14px;font-weight:600}
+#app.mh .vis-toggle{display:flex;padding:4px;gap:4px;border-radius:14px;background:var(--mh-s1);border:1px solid var(--mh-line)}
+#app.mh .vis-toggle button{padding:8px 13px;border-radius:10px;background:transparent;border:0;color:var(--mh-mu);box-shadow:none;font:inherit;font-weight:700;font-size:13.5px;filter:none}
+#app.mh .vis-toggle button.on{background:var(--mh-tx);color:#1a1640}
+.mh-search{position:relative;margin-bottom:12px}
+.mh-search>span{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.8}
+#app.mh .mh-search input{height:52px;padding:0 48px 0 46px;border-radius:16px;background:var(--mh-s1);border:1.5px solid var(--mh-line);color:var(--mh-tx);font:inherit;font-size:16px}
+#app.mh .mh-search input:focus{border-color:var(--mh-y);box-shadow:0 0 0 3px rgba(255,207,74,.22)}
+#app.mh .mh-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--mh-tx);box-shadow:none;font-size:13px;line-height:1}
+#app.mh .mh-x[hidden]{display:none}
+.mh-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:none}
+.mh-chips::-webkit-scrollbar{display:none}
+#app.mh .mh-chip{flex:none;height:40px;padding:0 16px;border-radius:99px;background:transparent;border:1.5px solid var(--mh-line);color:var(--mh-tx);box-shadow:none;font:inherit;font-weight:700;font-size:14px;white-space:nowrap;filter:none;transition:transform .15s,background .2s,color .2s}
+#app.mh .mh-chip:hover{background:var(--mh-s1);filter:none}
+#app.mh .mh-chip:active{transform:scale(.93)}
+#app.mh .mh-chip.on{background:var(--mh-tx);border-color:var(--mh-tx);color:#1a1640}
+
+.mh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+@media(min-width:1000px){
+  body[data-cols="2"] .mh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-cols="3"] .mh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-cols="4"] .mh-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body[data-cols="5"] .mh-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body[data-cols="6"] .mh-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Un jeu = une carte : un grand visuel à la couleur du jeu en haut, le texte en bas */
+.mh-g{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;color:var(--mh-tx);border-radius:var(--mh-rad);background:var(--mh-s1);border:1px solid var(--mh-line);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;animation:mhPop .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(min(var(--i,0),14)*45ms)}
+.mh-g.hide{display:none}
+.mh-g:focus-visible{outline:3px solid var(--mh-y);outline-offset:3px}
+.mh-art{position:relative;display:grid;place-items:center;height:150px;overflow:hidden;background:linear-gradient(140deg,var(--g1,#6366f1),var(--g2,#8b5cf6))}
+.mh-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.36),transparent 66%);opacity:.5;transition:opacity .25s}
+.mh-art:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;pointer-events:none;background:linear-gradient(transparent,rgba(16,13,38,.35))}
+.mh-big{position:relative;z-index:1;font-size:74px;line-height:1;transform:rotate(-4deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.32));transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.mh-new{position:absolute;z-index:2;left:12px;top:12px;padding:4px 11px;border-radius:99px;background:var(--mh-y);color:var(--mh-yd);font-size:12px;font-weight:800}
+.mh-tb{position:absolute;z-index:3;right:10px;top:10px;display:flex;gap:6px}
+#app.mh .mh-fav,#app.mh .mh-i{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(16,13,38,.5);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none;font:inherit;font-size:16px;font-weight:800;line-height:1;filter:none}
+#app.mh .mh-fav.on{color:var(--mh-y);border-color:var(--mh-y)}
+#app.mh .mh-fav:hover,#app.mh .mh-i:hover{background:rgba(16,13,38,.8);filter:none}
+#app.mh .mh-fav.pop{animation:mhStar .5s ease}
+.mh-play{position:absolute;z-index:3;right:12px;bottom:12px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1b1340;font-size:13px;padding-left:2px;box-shadow:0 8px 18px rgba(0,0,0,.3);opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1)}
+.mh-txt{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
+.mh-txt h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.mh-txt p{margin:0;color:var(--mh-mu);font-size:13.5px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.76em}
+.mh-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;font-size:12px;font-weight:700}
+.mh-meta span{padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--mh-mu)}
+@media(hover:hover){.mh-g:hover{transform:translateY(-7px);border-color:rgba(var(--r,139,92,246),.7);box-shadow:0 24px 40px -16px rgba(var(--r,139,92,246),.75)}
+  .mh-g:hover .mh-art:before{opacity:1}
+  .mh-g:hover .mh-big{transform:rotate(4deg) scale(1.16) translateY(-4px)}
+  .mh-g:hover .mh-play{opacity:1;transform:none}}
+.mh-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--mh-mu)}
+.mh-empty[hidden]{display:none}
+.mh-empty span{font-size:40px}
+.mh-empty b{color:var(--mh-tx);font-size:19px}
+
+/* ───── Pied de page ───── */
+.mh-foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;color:var(--mh-mu);font-size:13px;text-align:center}
+.mh-foot .credit{margin:0}
+.mh-relay{color:var(--mh-mu);text-decoration:underline;text-underline-offset:3px}
+.mh-relay:hover{color:var(--mh-tx)}
+
+/* ───── Fiche détail d'un jeu ───── */
+.mh-ov{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(8,6,24,.78);animation:mhFade .2s ease-out}
+.mh-sheet{width:min(460px,100%);max-height:90vh;overflow:auto;border-radius:28px;background:var(--mh-s1);border:1px solid var(--mh-line);color:var(--mh-tx);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:mhSheet .3s cubic-bezier(.2,.9,.3,1.1)}
+.mh-sh-art{position:relative;display:grid;place-items:center;height:170px;background:linear-gradient(140deg,var(--g1,#6366f1),var(--g2,#8b5cf6))}
+.mh-sh-art>span{font-size:96px;line-height:1;transform:rotate(-6deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.3));animation:mhBob 4s ease-in-out infinite}
+.mh-ov .mh-sx{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(16,13,38,.55);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none;font-size:14px}
+.mh-sh-b{padding:20px 22px 22px}
+.mh-sh-b h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.mh-sh-tl{margin:6px 0 0;font-weight:700;color:var(--mh-y)}
+.mh-sh-d{margin:12px 0 0;line-height:1.55;color:#d8d4f5;font-size:15px}
+.mh-feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mh-feat span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-size:13px;font-weight:600}
+.mh-sheet .mh-meta{margin-top:16px}
+.mh-sheet .mh-meta span{background:rgba(255,255,255,.08);color:var(--mh-mu);font-size:12.5px;padding:4px 10px}
+.mh-ov .mh-sp{width:100%;height:52px;margin-top:18px;border-radius:16px;background:var(--mh-y);color:var(--mh-yd);font:inherit;font-weight:800;font-size:17px;box-shadow:none}
+
+/* ───── Tablette / téléphone : une seule colonne, ordre : barre, compte, bandeau, code, quêtes, jeux, rooms publiques ───── */
+@media(max-width:999px){
+  #app.mh{padding-left:14px;padding-right:14px}
+  .mh-wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mh-side,.mh-main{display:contents}
+  .mh-bar{order:1}.mh-prof{order:2}.mh-hero{order:3}.mh-join{order:4}.mh-quest{order:5}.mh-games{order:6}.mh-pub{order:7}.mh-foot{order:8}
+  .mh-menu{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 8px);margin:0;padding:10px;border-radius:20px;background:var(--mh-s1);border:1px solid var(--mh-line);box-shadow:0 22px 60px rgba(0,0,0,.55)}
+  .mh-prof{position:relative}
+  .mh-pub .publist{max-height:none}
+}
+@media(max-width:760px){
+  .mh-hero{grid-template-columns:1fr}
+  .mh-greet{min-height:250px;padding:22px}
+  .mh-fl{display:none}
+  .mh-daily{min-height:230px;padding:18px}
+}
+@media(max-width:560px){
+  .mh-brand b{font-size:23px}
+  #app.mh .mh-dice{width:100%}
+  .mh-dmed{width:104px;box-shadow:0 0 0 6px rgba(255,255,255,.09),0 14px 26px rgba(0,0,0,.28)}
+  .mh-dmed:before{inset:-12px}
+  .mh-dic{font-size:54px}
+  .mh-dtx p{font-size:14px}
+  .mh-vis>span{display:none}
+  .mh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mh-g{border-radius:22px}
+  .mh-art{height:112px}
+  .mh-big{font-size:56px}
+  .mh-txt{padding:11px 12px 13px}
+  .mh-txt h3{font-size:17px}
+  .mh-txt p{font-size:12px}
+  .mh-meta{font-size:11px;gap:4px}
+  .mh-play{display:none}
+  #app.mh .mh-fav,#app.mh .mh-i{width:30px;height:30px;font-size:14px}
+  .mh-new{left:8px;top:10px}
+}
+@media(max-width:360px){.mh-grid{grid-template-columns:1fr}}
+
+/* ───── Animations ───── */
+@keyframes mhPop{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mhBob{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes mhSheen{0%,50%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes mhTwinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+@keyframes mhDrift{0%,100%{transform:translateY(0) rotate(var(--r0,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r0,0deg) + 10deg))}}
+@keyframes mhRing{to{transform:rotate(360deg)}}
+@keyframes mhGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,207,74,.55)}50%{box-shadow:0 0 0 9px rgba(255,207,74,0)}}
+@keyframes mhStar{0%{transform:scale(1)}40%{transform:scale(1.55) rotate(25deg)}100%{transform:scale(1)}}
+@keyframes mhLive{50%{opacity:.25}}
+@keyframes mhWig{25%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(14deg) scale(1.12)}}
+@keyframes mhRoll{to{transform:rotate(540deg) scale(1.3)}}
+@keyframes mhMenu{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mhSheet{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes mhFade{from{opacity:0}}
+#app.mh #join.rdy{animation:mhGlow 1.3s ease-in-out infinite}
+#app.mh .qa-badge.on:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;animation:mhLive 1.4s ease-in-out infinite}
+
+body[data-anim="min"] #app.mh *,body[data-anim="min"] .mh-ov,body[data-anim="min"] .mh-ov *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  #app.mh *,.mh-ov,.mh-ov *{animation:none!important;transition:none!important}
+  .mh-g:hover,.mh-daily:hover{transform:none}}

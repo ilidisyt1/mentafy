@@ -1,0 +1,117 @@
+/* Mentafy — MENTAFLAG (devine le drapeau). Couleur de carte `.g-mentaflag` (rouge et vert du drapeau du Maroc),
+   icône-drapeau `.flg-ic` (cartes, salle d'attente, rooms publiques), réglages compacts `.fl-cfg`,
+   écran de jeu `.fl2` (room et solo `.fl-solo`). Chargé après 29. */
+
+.g-mentaflag{--g1:#c1272d;--g2:#006233;--r:193,39,45}
+
+/* Drapeau-image utilisé à la place d'un emoji (les emojis de drapeaux ne s'affichent pas sous Windows) */
+.flg-ic{display:inline-block;height:.82em;width:auto;max-width:none;vertical-align:-.1em;object-fit:contain;border-radius:.07em;
+  box-shadow:0 .06em .22em rgba(0,0,0,.4),0 0 0 .02em rgba(255,255,255,.25);pointer-events:none;-webkit-user-drag:none}
+.mh-big .flg-ic,.mh-dic .flg-ic{height:.9em}
+
+/* ───── Réglages compacts (fenêtre de choix + salle d'attente) ───── */
+.fl-cfg{width:100%;text-align:left}
+.fl-row{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 2px;border-top:1px solid rgba(255,255,255,.1)}
+.fl-row:first-child{border-top:0}
+.fl-row>span{font-weight:700;font-size:15px}
+.fl-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fl-chips button.fl-opt{width:auto;min-width:0;margin:0;padding:7px 13px;font-size:14px;font-weight:700;line-height:1.15;border-radius:11px;white-space:nowrap;box-shadow:none}
+.fl-chips button.fl-opt i{font-style:normal;font-size:15px;margin-right:5px}
+.fl-chips button.fl-opt.on{background:linear-gradient(135deg,var(--g1,#c1272d),var(--g2,#006233));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* ───── Écran de jeu : une grande scène centrée sur le drapeau ───── */
+.fl2{display:grid;gap:12px;width:100%;max-width:760px;margin:0 auto;min-width:0}
+
+/* joueurs (room) ou score (solo) : bandeau horizontal au-dessus de la scène */
+.fl2-players{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.fl2-pl{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:14px;min-width:0;transition:background .25s,border-color .25s}
+.fl2-pl .rk{opacity:.7;font-weight:700;font-size:13px;min-width:22px;text-align:center}
+.fl2-pl .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fl2-pl em{font-style:normal;font-size:12px;color:#86efac}
+.fl2-pl b{font-variant-numeric:tabular-nums;padding-left:4px}
+.fl2-pl.ok{background:rgba(34,197,94,.22);border-color:rgba(34,197,94,.55)}
+.fl2-pl.me{border-color:rgba(255,255,255,.4)}
+.fl2-pl.g{opacity:.4}
+.fl2-stat{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600;font-variant-numeric:tabular-nums}
+.fl2-quit{margin-left:auto;width:auto;padding:6px 14px;font-size:14px}
+
+.fl2-stage{display:grid;gap:14px;padding:16px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--r),.14),rgba(255,255,255,.04) 42%),rgba(255,255,255,.04)}
+
+/* progression (une barre par drapeau) + chrono circulaire */
+.fl2-top{display:flex;align-items:center;gap:14px}
+.fl2-dots{flex:1;display:flex;gap:3px;min-width:0}
+.fl2-dots i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s}
+.fl2-dots i.done{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.fl2-dots i.cur{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
+.fl2-ring{position:relative;width:56px;height:56px;flex:none;display:grid;place-items:center}
+.fl2-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.fl2-ring circle{fill:none;stroke-width:4}
+.fl2-ring .bg{stroke:rgba(255,255,255,.14)}
+.fl2-ring .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;transition:stroke-dashoffset .2s linear,stroke .3s}
+.fl2-ring b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;position:relative}
+.fl2-ring.low .fg{stroke:#ef4444}
+.fl2-ring.low b{color:#fca5a5;animation:flgPulse .5s ease-in-out infinite alternate}
+
+/* le drapeau : posé sur une lueur aux couleurs du jeu */
+.fl2-flagbox{position:relative;display:flex;align-items:center;justify-content:center;min-height:210px;padding:10px;border-radius:18px;isolation:isolate;transition:box-shadow .3s}
+.fl2-glow{position:absolute;inset:-20px;z-index:-1;background:radial-gradient(closest-side,rgba(var(--r),.5),transparent 72%);filter:blur(10px);opacity:.75;pointer-events:none}
+.fl-flag{display:block;max-width:100%;max-height:min(42vh,320px);width:auto;height:auto;border-radius:8px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(0,0,0,.3);user-select:none;-webkit-user-drag:none;animation:flgIn .35s ease-out}
+.fl-fb{padding:40px 20px;text-align:center;opacity:.7}
+.fl-cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:#fff;
+  background:rgba(7,11,26,.82);border-radius:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fl2-flagbox.good{box-shadow:0 0 0 2px rgba(34,197,94,.75),0 0 34px rgba(34,197,94,.3)}
+.fl2-flagbox.bad{box-shadow:0 0 0 2px rgba(239,68,68,.55)}
+.fl2-pts{position:absolute;left:50%;top:6%;font-size:clamp(34px,9vw,52px);font-weight:900;color:#4ade80;text-shadow:0 3px 14px rgba(0,0,0,.6);animation:flgPts 1.4s ease-out forwards;pointer-events:none}
+
+/* zone du bas : indice, saisie (Entrée pour valider), propositions ou réponse */
+.fl2-lower{display:grid;gap:10px;min-height:128px;align-content:start}
+.fl-hint{text-align:center;font-weight:800;letter-spacing:.1em;font-size:clamp(18px,4vw,24px);min-height:32px;font-variant-numeric:tabular-nums;word-break:break-word}
+.fl2-input{position:relative}
+.fl2-input input{width:100%;box-sizing:border-box;font-size:19px;text-align:center;padding:14px 48px;border-radius:16px}
+.fl2-input kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:inherit;font-size:15px;opacity:.55;padding:2px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.fl-msg{text-align:center;min-height:18px;font-size:14px;color:#fca5a5}
+.fl2-skipw{text-align:center}
+.fl2-skip{width:auto;background:none;border:0;box-shadow:none;padding:4px 10px;font-size:13px;opacity:.6;color:inherit;cursor:pointer}
+.fl2-skip:hover{opacity:1;text-decoration:underline}
+.fl-shake{animation:flgShake .35s}
+
+/* dernières propositions des autres joueurs (room) */
+.fl2-feed{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;min-height:20px}
+.fl2-m{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.07);max-width:100%;word-break:break-word;opacity:.85}
+.fl2-m.s{background:rgba(34,197,94,.22);opacity:1}
+
+/* révélation de la réponse */
+.fl2-rev{display:grid;gap:10px;justify-items:center;text-align:center}
+.fl2-ans{font-size:clamp(26px,6vw,40px);font-weight:900;line-height:1.1;animation:flgIn .3s ease-out}
+.fl2-found{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fl2-fc{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px}
+.fl2-fc em{font-style:normal;color:#4ade80;font-weight:800}
+.fl2-fc.bad{color:#fca5a5}
+
+/* fin de partie */
+.fl2-end{display:grid;gap:10px;justify-items:center;text-align:center;padding:20px}
+.fl2-win{font-size:20px;font-weight:800;padding:6px 18px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.fl2-rk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.07);text-align:left}
+.fl2-rk.first{background:linear-gradient(135deg,rgba(250,204,21,.28),rgba(255,255,255,.07));box-shadow:0 0 0 1px rgba(250,204,21,.5)}
+.fl2-rk .m{font-size:20px;min-width:30px;text-align:center}
+.fl2-rk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fl2-rk b{font-variant-numeric:tabular-nums}
+.fl2-rk small{opacity:.7}
+.fl-big{font-size:clamp(44px,12vw,72px);font-weight:900;line-height:1}
+.fl-big small{font-size:.35em;opacity:.7}
+
+@keyframes flgPulse{to{transform:scale(1.15)}}
+@keyframes flgShake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes flgIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes flgPts{0%{opacity:0;transform:translate(-50%,16px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+
+@media(max-width:560px){
+  .fl2-stage{padding:12px}
+  .fl2-flagbox{min-height:170px}
+  .fl-cd{font-size:64px}
+  .fl2-pl .nm{max-width:80px}
+  .fl-row{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){.fl2-ring.low b,.fl-shake,.fl-flag,.fl2-ans,.fl2-pts{animation:none}}
